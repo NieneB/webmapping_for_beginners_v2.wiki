@@ -55,6 +55,15 @@ Your laptop with:
 >
 > Syntax highlighting is a feature of text editors that are used for programming, scripting, or mark-up languages, such as HTML. It displays text, especially source code, in different colours and fonts according to the category of terms to make them more visually distinct. Highlighting does not affect the meaning of the text itself; it is intended only for human readers.
 
+
+## Preparation
+
+:arrow_forward: On your computer create a directory for yourself, where we can work in today. For example:
+
+	/home/niene/Documents/MyFirstWebMap_Leaflet
+
+We'll save everything we make and download today in this directory. During this workshop it is referred to as :open_file_folder:`yourDirectory`.
+
 ## How does this tutorial work?
 
 Just follow the links. At the bottom of each step is the link to the next step. All the steps can also be seen in the Table of Contents on the right. 
