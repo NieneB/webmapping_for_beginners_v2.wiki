@@ -1,22 +1,17 @@
 ## Welcome to the workshop: Webmapping for beginners!
 
-<p align="center"> <img align="center" src="https://raw.githubusercontent.com/NieneB/Webmapping_for_beginners/gh-pages/img/rectangle_color_150_350.png" alt="Foss4G"> </p>
+**Workshop 2019 - Wageningen Universtity**
 
 
-
-<p align="center"> <img align="center" src="https://raw.githubusercontent.com/wiki/NieneB/Webmapping_for_beginners/img/maptime-logo.png" alt="Maptime-AMS"> </p>
-
-<p align="center"> <i> Maptime, time for making maps! </i></p>
-
-The team from [Webmapper](http://webmapper.net/) developed this workshop in the context of [Maptime](http://maptime.io) to share their hands-on experience in web cartography and geographic web application development. 
-
+The team from [Webmapper](http://www.webmapper.nl "What the map can be") developed this workshop in the context of [Maptime](http://maptime.io) to share their hands-on experience in web cartography and geographic web application development. The workshop has been given for several conferences and meetups. 
+This is a revised, further developed version with new versions of Leaflet and D3. 
 <p align="center"> <img align="center" src="https://raw.githubusercontent.com/wiki/NieneB/Webmapping_for_beginners/img/webmapper_logo_tekst.png" alt="webmapper"> </p>
 
-Webmapper is a cartographic development and consultancy company based in Utrecht, the Netherlands. They make geographic applications for the web with special attention for web-cartography. 
+*Webmapper is a cartographic development and consultancy company based in Utrecht, the Netherlands. They make geographic applications for the web with special attention for web-cartography.* 
 
 ## Presentation
 
-This workshop will start with a [presentation](https://nieneb.github.io/Webmapping_for_beginners/) to introduce the basic concepts that are needed to do this workshop. 
+This workshop will start with a [presentation]() to introduce the basic concepts that are needed to do this workshop. 
 
 ## Short outline of the workshop
 
@@ -39,14 +34,22 @@ Therefore we'll start off with a brief introduction into making web pages in gen
 
 At the end of this workshop, you will have your own web page with an interactive map! Including some custom data and different background maps, zoomed in on the area you want to show! Your web page will be hosted on Github, so you can immediately share your progress of the day with all your family and friends!
 
+## Beginners
+
+You need to know a little about: HTML, CSS & JS. 
+
+:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
+
+:link: Or do some online courses like the ones on [Code Academy](https://www.codecademy.com/)
+
 ## What do you need?
 
 Your laptop with:
 
 * a web browser, like Firefox, Chrome or Safari.
-* a proper text editor, like [SublimeText](http://www.sublimetext.com/) or [Brackets](http://brackets.io/) with [Syntax Highlighting](https://en.wikipedia.org/wiki/Syntax_highlighting).
-* a Github account. Create one at [www.github.com](https://github.com/join?source=header-home).
-* internet.
+* a proper text editor, like [Visual Studio Code](https://code.visualstudio.com/) , [Nodepad ++](https://notepad-plus-plus.org/download/v7.6.html), [SublimeText](http://www.sublimetext.com/) or [Brackets](http://brackets.io/) with [Syntax Highlighting](https://en.wikipedia.org/wiki/Syntax_highlighting).
+* Internet
+
 
 >### Syntax Highlighting
 >
