@@ -99,7 +99,7 @@ See the [NGR](http://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.sear
 :arrow_forward: Which map do you want to use? 
 
 
-:bang_bang: Did you see that your markers, circle and polygon are still on the right location? Even though you gave the coordinates in WGS84 system. Leaflet transforms these coordinates on the fly! How awesome is that?! 
+:bangbang: Did you see that your markers, circle and polygon are still on the right location? Even though you gave the coordinates in WGS84 system. Leaflet transforms these coordinates on the fly! How awesome is that?! 
 
 ## Adding a WMS 
 
@@ -107,7 +107,7 @@ See the [NGR](http://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.sear
 
 PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
 
-When a WMS is published it usally comes wiht a 'GetCapabilities' document, which describes which data layers and styles are available in the service. 
+When a WMS is published it usually comes with a 'GetCapabilities' document, which describes which data layers and styles are available in the service. 
 
 For example, have a look at the CBS Neighborhoods WMS data from 2018. 
 
@@ -138,4 +138,4 @@ var cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten
     }).addTo(map);
 ````
 
-:arrow_right: Go to [[Leaflet part 4]]
+:arrow_right: Go to [[Leaflet step 4]]

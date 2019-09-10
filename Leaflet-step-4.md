@@ -118,7 +118,7 @@ So what if you have your own dataset, containing many features? It is going to l
 
 We prepared a dataset for you that contains some sample points around Wageningen. But feel free to use any of your own data of your project.
 
-:bang_bang: If you use your own data:
+:bangbang: If you use your own data:
 
 * Make sure the data is saved as a geojson file
 * in wgs84 coordinates

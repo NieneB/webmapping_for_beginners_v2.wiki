@@ -9,6 +9,7 @@
 1. [[Leaflet step 1]]
 1. [[Leaflet step 2]]
 1. [[Leaflet step 3]]
+1. [[Leaflet step 4]]
 
 ### **[[Introduction D3]]**
 
