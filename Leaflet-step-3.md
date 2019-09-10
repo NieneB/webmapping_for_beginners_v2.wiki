@@ -6,8 +6,9 @@ Publieke Dienstverlening Op de Kaart (PDOK) (or Public Service on the Map) is a 
 
 There is one caveat: maps from Google, Bing, OpenStreetMap come in the Web Mercator projection, whereas for the Netherlands the projection used is Rijksdriehoekstelsel (RD) or Amersfoort New. Each spatial reference system is identified by a code. The code for Web Mercator is EPSG:3857. The code for Amersfoort New is EPSG:28992. A third spatial reference system to keep in mind is WGS-84, the coordinates used by GPS systems that are recorded in longitude and latitude, identified by the code EPSG:4326.
 
-The geographic web services from PDOK come in the Amersfoort New projection by default, whereas Leaflet expects map tiles in the Web Mercator projection. Furthermore, the zoom levels for the [Dutch tiling scheme](http://www.geonovum.nl/sites/default/files/nederlandse_richtlijn_tiling_-_versie_1.1.pdf) are at different map scales.
+The geographic web services from PDOK come in the Amersfoort RDNew projection by default, whereas Leaflet expects map tiles in the Web Mercator projection. Furthermore, the zoom levels for the [Dutch tiling scheme](http://www.geonovum.nl/sites/default/files/nederlandse_richtlijn_tiling_-_versie_1.1.pdf) are at different map scales.
 
+So lets change our Leaflet map projection to RDNew! 
 We need some extra plugins to do the heavy lifting for us, Proj4js and Proj4Leaflet:
 
 ````html
@@ -15,11 +16,11 @@ We need some extra plugins to do the heavy lifting for us, Proj4js and Proj4Leaf
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.js"></script>
 ````
 
-:arrow_forward: In the`<body>`  of your HTML file, add the plugins of these 2 libraries: 
+:arrow_forward: Add the plugins of these 2 libraries to your html after the leaflet library: 
 
 ````html
 <body>
-    <h1>Voorbeeld</h1>
+    <h1>Example</h1>
     <div id="map"></div>
     <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-hash/0.2.1/leaflet-hash.js"></script>
@@ -30,8 +31,6 @@ We need some extra plugins to do the heavy lifting for us, Proj4js and Proj4Leaf
     </script>
 </body>
 ````
-
-
 
 Now, we can define the projection and the Dutch tiling scheme in our own code. 
 
@@ -47,14 +46,14 @@ var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 
 );
 ````
 
-:information_source: With `var RDnew L.Proj.CRS` we make a variable for a new Coordinate Reference System. 
+:information_source: With `var RDnew = L.Proj.CRS` we make a variable with a new Coordinate Reference System. 
 
 :information_source: The string we give is the official definition of the Rijksdriehoekstelsel.  See also the official documentation on [EPSG](https://epsg.io/28992)
 
-:information_source: at `resolutions` are the scales per zoom level. (Which are different then the webmercator scales and zoom levels!! ) 
+:information_source: at `resolutions` are the scales per zoom level. (Which are different then the webmercator scales and zoom levels!! ) so we define 15 zoom levels here. For a comparison between Webmercator and RDNew zoom levels and scales you can have a look [here](https://github.com/PDOK/brtviz/blob/master/webmercator/README.md)
 
 
-Now we only have to tell our `map` to use the custom defined Coorditate refernce system. 
+Now we only have to tell our `map` to use the custom defined Coordinate reference system. 
 
 :arrow_forward: Add the option of the CRS to your map object and point it to the RDnew variable. 
 
@@ -68,17 +67,11 @@ var map = L.map('map', {
 :information_source: NOTE! The map will use the zoom levels of the RDnew projection but the coordinates of the center are still in Web Mercator. Leaflet will solve this automagically.  
 
 
-Now we are ready to use a background map of PDOK, instead of the Open Street Map background. 
+Now we are ready to use a background map of PDOK, instead of the Open Street Map background. We're all set to add the reference map _BRT Achtergrondkaart_ from PDOK using the TMS protocol.
 
-> ### PDOK
-> Publieke Dienstverlening Op de Kaart
-> Bij PDOK vind je open datasets van de overheid met actuele geo-informatie. Deze datasets zijn benaderbaar via geo webservices, RESTful API's en beschikbaar als downloads en linked data.
-> Kijk ook eens op nlmaps.nl! 
+:arrow_forward: Remove the OSM background map we used before.
 
-
-We're all set to add the reference map _BRT Achtergrondkaart_ from PDOK using the TMS protocol.
-
-:arrow_forward: Voeg een nieuwe achtergrond laag toe aan je Leaflet kaart: 
+:arrow_forward: Add the BRT backgroundmap to your map. 
 
 ```js
 var pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.nl/tms/1.0.0/brtachtergrondkaart/{z}/{x}/{y}.png', {
@@ -107,5 +100,42 @@ See the [NGR](http://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.sear
 
 
 :bang_bang: Did you see that your markers, circle and polygon are still on the right location? Even though you gave the coordinates in WGS84 system. Leaflet transforms these coordinates on the fly! How awesome is that?! 
+
+## Adding a WMS 
+
+[WMS](https://en.wikipedia.org/wiki/Web_Map_Service), short for web map service, is a popular way of publishing maps by professional GIS software (and seldomly used by non-GISers). This format is similar to map tiles, but more generic and not so well optimized for use in web maps. A WMS image is defined by the coordinates of its corners - a calculation that Leaflet does under the hood.
+
+PDOK publishes also the CBS data as WMS and WFS services. Have a look at https://www.pdok.nl/geo-services/-/article/cbs-wijken-en-buurten .
+
+When a WMS is published it usally comes wiht a 'GetCapabilities' document, which describes which data layers and styles are available in the service. 
+
+For example, have a look at the CBS Neighborhoods WMS data from 2018. 
+
+```
+https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms?&request=GetCapabilities&service=WMS
+``` 
+
+There are 3 layers available:
+
+* `cbs_buurten_2018` the neighborhoods
+* `cbs_wijken_2018` the districts 
+* `gemeenten2018` the municipalities
+
+Per `LAYER` there are multiple styles available giving you the CBS statistical data! 
+
+:arrow_forward: Find the dataset that is of interest to you! 
+
+:arrow_forward: Now add this WMS layer to your map. Replace the `styles` parameter with the style layer you want to add:
+
+````javascript
+// ADD a WMS layer
+var cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms', {
+        'layers': 'cbs_buurten_2018',
+        'styles': 'wijkenbuurten2018:wijkenbuurten_thema_buurten_default',
+        'srs': 'EPSG:28992',
+        'format': 'image/png',
+        'transparent': true
+    }).addTo(map);
+````
 
 :arrow_right: Go to [[Leaflet part 4]]
