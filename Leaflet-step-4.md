@@ -22,7 +22,7 @@ This is what  a point feature looks like:
 
 [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) is a nice website where you can draw and validate a GeoJSON object. 
 
-:arrow_forward: Go to[geojson.io](http://geojson.io/#map=9/51.9036/4.9988) and draw a simple(!) polygon in Wageningen. Make it simple because every click is a set of extra coorinates and we don't want our data to become too big! 
+:arrow_forward: Go to [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) and draw a simple(!) polygon in Wageningen. Make it simple because every click is a set of extra coorinates and we don't want our data to become too big! 
 
 This is my GeoJSON polygon:
 
@@ -112,7 +112,7 @@ var myGeojson = {
 L.geoJSON(myGeojson).addTo(map);
 ````
 
-So what if you have your own dataset, containing many features? It is going to look like a mess if we want to add that inline in the code.. 
+So what if you have your own dataset, containing many features? It is going to look like a mess if we want to add that inline in the code.. In the next step we will learn how to add a separate file with data to our map. 
 
 ### Adding a separate GeoJSON file to the map. 
 
@@ -124,15 +124,15 @@ We prepared a dataset for you that contains some sample points around Wageningen
 * in wgs84 coordinates
 * Put the coordinate precision to 5, to keep your file to a reasonable size!
 
-Test your geojson on [geojson.io](www.geojson.io) to see if you have a valid geojson file! 
+:arrow_forward: Test your geojson on [geojson.io](www.geojson.io) to see if you have a valid geojson file! 
 
-:arrow_forward: Download the sample [dataset](https://raw.githubusercontent.com/NieneB/Webmapping_for_beginners/gh-pages/workshop/data/All_BFRO_Reports_points.geojson) and save it in your working directory!
+:arrow_forward: Download the sample [dataset](https://raw.githubusercontent.com/NieneB/Webmapping_for_beginners/gh-pages/workshop/data/All_BFRO_Reports_points.geojson) or use your own file. 
 
-:arrow_forward: Have a look at the file in your browser. Do you see how it is build up?
+:arrow_forward: Have a look at the file in your browser or text editor. Do you see how it is build up? It is a lot of notations! 
 
 :arrow_forward: Right click: `Save Page As...`
 
-:arrow_forward: Place the sample.geojson file in `yourDirectory`.
+:arrow_forward: Place the sample_points.geojson file ( or your own file ) in `yourDirectory` next to your html file! 
 
 ## Running a local server
 
@@ -146,36 +146,22 @@ python -m SimpleHTTPServer [port]
 
 If you do not know how to do this then follow the [[Running a local server]] first!
 
-Is the server running? Then we can add the code.
+
+:bangbang: Make sure your server is running in `your working directory` ! Otherwise the code will not work. 
+
+Is the server running? In the right place? Then we can add the code.
 
 ## Adding a GeoJSON layer to Leaflet.
 
-:arrow_forward: Copy the following code between your `<script>` tags and after your previous code.
+First we will define the style for our geojson markers in our code. The sample data exists out of points which we will style as circles. If you have another kind of geometry, check the [Leaflet documentation](https://leafletjs.com/reference-1.5.0.html#geojson) on how the add your style.
 
 
-``` js
-// Create a marker first
-var geojsonMarkerOptions = {
-  radius: 8,
-  fillColor: "#ff7800",
-  color: "#000",
-  weight: 1,
-  opacity: 1,
-  fillOpacity: 0.8
-};
+This bit of code, defines a circle marker style for our points that we add later.
 
-//create a empty geojson layer
-var geojson = L.geoJson(null,{
-  pointToLayer: function (feature, latlng) {
-    return L.circleMarker(latlng, geojsonMarkerOptions);
-  }
-}).addTo(map);
-```
-
-This bit of codes, will add a GeoJSON layer to the leaflet map, on top of our background layer. 
-First we define a Marker style for our points that we add later.
+:arrow_forward: Copy the code between your `<script>` tags and after your previous code.
 
 ``` js
+// Create a marker style
 var geojsonMarkerOptions = {
   radius: 8,
   fillColor: "#ff7800",
@@ -186,7 +172,7 @@ var geojsonMarkerOptions = {
 };
 ```
 
-This creates a object `geojsonMarkerOptions` with the properties that define the marker style. The cirlce will be 8 pixels in radius and orange of color. 
+This creates a object `geojsonMarkerOptions` with the properties that define the marker style. The circle will be 8 pixels in radius and orange of color. 
 
 GeoJSON objects are added to the map through a GeoJSON layer. To create it and add it to a map, we use the following code:
 
@@ -203,14 +189,17 @@ myLayer.addData(geojsonFeature);
 
 In our example we create a empty geoJSON layer but do define some properties for it already! 
 
+:arrow_forward: Create an empty geojson layer by adding the following code: 
+
 ``` js
 //create a empty geojson layer
 var geojson = L.geoJson(null,{
-  pointToLayer: function (geoJsonPoint, latlng) {
+  pointToLayer: function (feature, latlng) {
     return L.circleMarker(latlng, geojsonMarkerOptions);
   }
 }).addTo(map);
 ```
+
 
 The `pointToLayer` is a function defining how GeoJSON points spawn Leaflet layers. It is internally called when data is added, passing the GeoJSON point feature and its LatLng. The default is to spawn a default Marker: 
 
@@ -222,10 +211,12 @@ function(geoJsonPoint, latlng) {
 
 Instead of the default, we spawn a L.cirlcleMarker here with our predefined options that are stored in the `geojsonMarkerOptions` object.
 
-Now it is time to add the real data to our GeoJSON object, becuase there is nothing to see yet!
+Now it is time to add the real data to our GeoJSON object, because there is nothing to see yet!
 
 
 ## Get GeoJSON data with XMLHttpRequest 
+
+We need to get our data to our website. 
 
 :arrow_forward: Copy the following code between your `<script>` tags and after your previous code.
 
@@ -234,7 +225,7 @@ Now it is time to add the real data to our GeoJSON object, becuase there is noth
 var xhttp = new XMLHttpRequest();
 
 // set the request method and data file
-xhttp.open('GET', encodeURI("All_BFRO_Reports_points.geojson"));
+xhttp.open('GET', encodeURI("/sample_points.geojson"));
 
 //specify what must be done with the geojson data to the layer when request is succesfull
 xhttp.onload = function() {
@@ -269,7 +260,7 @@ var xhttp = new XMLHttpRequest();
 The second line sets a open method which uses the `GET` method on the url on our own local server. 
 
 ```js
-xhttp.open('GET', encodeURI("./All_BFRO_Reports_points.geojson"));
+xhttp.open('GET', encodeURI("/sample_points.geojson"));
 ```
 
 The third part sets what will be invoked on the onreadystatechange. readyState 4 means the HTTP response content has finished loading, the readyState property of the XMLHttpRequest object should be assigned a value of 4 (DONE). Now we can do something with the response! the responseText, is our geoJSON data set! So the geoJSON text from our file is parsed to our geojson layer which we created before!
@@ -302,33 +293,35 @@ So let's have a look if it worked:
 :arrow_forward: Refresh your localhost:8000/index.html page. Do you see your data?
 
 
-Try to fancy up the styling a bit!
+## Data driven styling
 
+In order to make our style dependent on the data we have to create a style `function` instead of an `object`. 
+
+In this code the circle marker radius will depend on the id number! 
+
+```js
+ // Create a marker function
+function geojsonMarkerOptions(feature) {
+    return {
+    radius: feature.properties.id,
+    fillColor: "#ff7800",
+    color: "#000",
+    weight: 1,
+    opacity: 1,
+    fillOpacity: 0.8
+    }
+};
+
+//create a empty geojson layer
+var geojson = L.geoJson(null, {
+    pointToLayer: function (feature, latlng) {
+        return L.circleMarker(latlng, geojsonMarkerOptions(feature));
+    }
+}).addTo(map);
+```
 
 :arrow_right: Put your map online with the [[Hosting on Github]] tutorial!
 
 :arrow_right: Continue to [[Introduction D3]] or do the [[Leaflet Advanced]] assignments.
 
 In the [[Leaflet Advanced]] assignments you can add your own custom markers or use a extension like drawing your own lines on the map.
-
-
-## Data driven styling
-
- // Create a marker first
-       function geojsonMarkerOptions(feature) {
-           return {
-            radius: feature.properties.id,
-            fillColor: "#ff7800",
-            color: "#000",
-            weight: 1,
-            opacity: 1,
-            fillOpacity: 0.8
-           }
-        };
-
-        //create a empty geojson layer
-        var geojson = L.geoJson(null, {
-            pointToLayer: function (feature, latlng) {
-                return L.circleMarker(latlng, geojsonMarkerOptions(feature));
-            }
-        }).addTo(map);
