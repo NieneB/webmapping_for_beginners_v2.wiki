@@ -17,22 +17,11 @@ python -m SimpleHTTPServer
 
 On Windows:
 
-```
-C:\pathToIndexfile\python -m SimpleHTTPServer
-```
-
-or
-
-
-```
-C:\pathToIndexfile\python.exe -m SimpleHTTPServer
-```
-
-or
 
 ```
 C:\pathToIndexfile\py -m http.server
 ```
+
 
 Oef! But where?! 
 Let's start from the beginning. There are 2 parts: one for Linux and Mac, and one for Windows. 
@@ -74,13 +63,20 @@ This is where we will run our local server!
 
 
 ```
+C:\pathToIndexfile\python -m http.server
+```
+
+or 
+
+```
 C:\pathToIndexfile\python -m SimpleHTTPServer
 ```
 
 or
 
+
 ```
-C:\pathToIndexfile\py -m http.server
+C:\pathToIndexfile\python.exe -m SimpleHTTPServer
 ```
 
 

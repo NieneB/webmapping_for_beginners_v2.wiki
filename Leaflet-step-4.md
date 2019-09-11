@@ -209,7 +209,7 @@ function(geoJsonPoint, latlng) {
 }
 ```
 
-Instead of the default, we spawn a L.cirlcleMarker here with our predefined options that are stored in the `geojsonMarkerOptions` object.
+Instead of the default, we spawn a L.circleMarker here with our predefined options that are stored in the `geojsonMarkerOptions` object.
 
 Now it is time to add the real data to our GeoJSON object, because there is nothing to see yet!
 
@@ -227,7 +227,7 @@ var xhttp = new XMLHttpRequest();
 // set the request method and data file
 xhttp.open('GET', encodeURI("/sample_points.geojson"));
 
-//specify what must be done with the geojson data to the layer when request is succesfull
+//specify what must be done with the geojson data to the layer when request is successfully
 xhttp.onload = function() {
   if (xhttp.readyState === 4) {
       // add the json data to the geojson layer we created before!
