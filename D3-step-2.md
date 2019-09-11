@@ -117,7 +117,7 @@ The GeoJSON FeatureCollection contains Features which each exist out of properti
 
 We can use this properties to do some data driven styling! 
 
-## Choropleth
+## Data Driven Styling
 
 We can use these attributes to style the map. Let's try to make a Choropleth out of our world map. 
 
@@ -138,17 +138,6 @@ var color = d3.scaleSequential(d3.interpolateYlOrRd)
 :information_source: The `d3.scaleSequential()` function converts our domain to our color range.  
 
 
-```js
-var color = d3.scaleThreshold()
-  .domain([1000000, 9000000, 1000000000 ])
-  .range( ['red', 'brown', 'yellow',"white"])
-
-```
-
-The threshold scale allows you to specify arbitrary breaks in continuous data. 
-
-Have a look at https://github.com/d3/d3-scale for all the D3 scales available! 
-
 :arrow_forward: Now we still need to add a function to our paths that gives it the right color on the attributes. Change the `.style("fill", "#313030")` to:
 
 ```js
@@ -161,5 +150,22 @@ Do you notice that our mouse-out action resets the color of the countries to gre
 
 :arrow_forward: Let's try to fix this! Make sure the countries get their right color back. If you can't manage, ask for help. 
 
+
+The scale we used is not yet cartographic correct and not very pretty... Have a look at https://github.com/d3/d3-scale for all the D3 scales available. We can define the color scale in a lot of ways. Let's try another scale.
+
+The threshold scale allows you to specify arbitrary breaks in continuous data. 
+
+:arrow_forward:  Change your color function: 
+
+```js
+var color = d3.scaleThreshold()
+  .domain([16700000, 50000000, 112000000, 314000000 ])
+  .range(  d3.schemeReds[5])
+
+```
+
+:information_source: the .`domain()` contains the data breaks. The `d3.schemeReds[5]` gives 5 colors from the red color scheme of d3. 
+
+Have a look at https://github.com/d3/d3-scale-chromatic/blob/v1.5.0/README.md for available color schemes you could use. 
 
 :arrow_right: Continue to [[D3 step 3]] if you feel really confident! If you are almost running out of time it might be nice to spend the last bit of the workshop on putting your map on-line! Go to the [[Hosting on Github]] to learn how! 
