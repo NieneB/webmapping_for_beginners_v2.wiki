@@ -23,10 +23,6 @@
 * [[Running a local server]]
 * [[Hosting on Github]]
 
-## **Advanced**
-
-* [[Leaflet advanced]]
-
 [[Interesting links]]
 
 [[Results]]

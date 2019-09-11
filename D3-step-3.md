@@ -1,5 +1,5 @@
 ## Extra data
-Now we will load the Squatch Watch Data and visualize it as circles on our map. (from the leaflet starter workshop)
+Now we will load the Squatch Watch Data and visualize it as circles on our map. (or use your own data here if you want)
 
 :arrow_forward: Download the [BFRO dataset](https://github.com/NieneB/Webmapping_for_beginners/blob/gh-pages/workshop/data/All_BFRO_Reports_points.geojson)
 
