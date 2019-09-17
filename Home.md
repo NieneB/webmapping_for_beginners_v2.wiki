@@ -11,7 +11,7 @@ This is a revised, further developed version with new versions of Leaflet and D3
 
 ## Presentation
 
-This workshop will start with a [presentation]() to introduce the basic concepts that are needed to do this workshop. 
+This workshop will start with a [presentation](https://NieneB.github.io/webmapping_for_beginners_v2/) to introduce the basic concepts that are needed to do this workshop. 
 
 ## Short outline of the workshop
 
@@ -22,13 +22,13 @@ Therefore we'll start off with a brief introduction into making web pages in gen
 2. If you are not comfortable with HTML and CSS the [[Making a Web Page]] tutorial will get you started.
 3. In [[Leaflet step 1]] we will set up the basics to show a standard background map with Leaflet.
 4. In [[Leaflet step 2]] we will add markers, circles and polygons to our map.
-5. In [[Leaflet step 3]] we will add a GeoJSON file containing geo-spatial data to our map.
+5. In [[Leaflet step 3]] we will change the projection to RDNew(EPSG:28992) and add a WMS service from the CBS. 
+5. In [[Leaflet step 4]] we will set up a local server and add a GeoJSON file containing geo-spatial data to our map.
 5. Get familiar with D3 in [[Introduction D3]].
 6. In [[D3 step 1]] we will set up the basics to show a simple world map with D3.
 7. In [[D3 step 2]] we will add extra data from a GeoJSON file to our map and style it based on data attributes. 
 8. In [[D3 step 3]] we will add a data-driven legend to our webpage. 
 9. Eventually we will put our maps online, with [[Hosting on Github]]
-10. Do you have time left? Have a look at the [[Leaflet Advanced]] or [[D3 Advanced]] exercises.
 
 ## Goal 
 
@@ -38,7 +38,7 @@ At the end of this workshop, you will have your own web page with an interactive
 
 You need to know a little about: HTML, CSS & JS. 
 
-:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
+:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [[Making a Web page]] tutorial will help you along!
 
 :link: Or do some online courses like the ones on [Code Academy](https://www.codecademy.com/)
 
