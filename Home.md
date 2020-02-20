@@ -1,13 +1,6 @@
 ## Welcome to the workshop: Webmapping for beginners!
 
-**Workshop 2019 - Wageningen Universtity**
-
-
-The team from [Webmapper](http://www.webmapper.nl "What the map can be") developed this workshop in the context of [Maptime](http://maptime.io) to share their hands-on experience in web cartography and geographic web application development. The workshop has been given for several conferences and meetups. 
-This is a revised, further developed version with new versions of Leaflet and D3. 
-<p align="center"> <img align="center" src="https://raw.githubusercontent.com/wiki/NieneB/Webmapping_for_beginners/img/webmapper_logo_tekst.png" alt="webmapper"> </p>
-
-*Webmapper is a cartographic development and consultancy company based in Utrecht, the Netherlands. They make geographic applications for the web with special attention for web-cartography.* 
+**Workshop 2020 - Wageningen Universtity**
 
 ## Presentation
 
@@ -24,11 +17,15 @@ Therefore we'll start off with a brief introduction into making web pages in gen
 4. In [[Leaflet step 2]] we will add markers, circles and polygons to our map.
 5. In [[Leaflet step 3]] we will change the projection to RDNew(EPSG:28992) and add a WMS service from the CBS. 
 5. In [[Leaflet step 4]] we will set up a local server and add a GeoJSON file containing geo-spatial data to our map.
+9. Eventually we will put our maps online, with [[Hosting on Github]]
+
+
+**Optional:** 
+
 5. Get familiar with D3 in [[Introduction D3]].
 6. In [[D3 step 1]] we will set up the basics to show a simple world map with D3.
 7. In [[D3 step 2]] we will add extra data from a GeoJSON file to our map and style it based on data attributes. 
 8. In [[D3 step 3]] we will add a data-driven legend to our webpage. 
-9. Eventually we will put our maps online, with [[Hosting on Github]]
 
 ## Goal 
 
