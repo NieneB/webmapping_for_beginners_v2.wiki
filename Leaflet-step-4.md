@@ -116,7 +116,6 @@ So what if you have your own dataset, containing many features? It is going to l
 
 ### Adding a separate GeoJSON file to the map. 
 
-
 #### Using your own data
 Feel free to use any of your own data of your project. In this workshop we will add some points to the map. So if you have a small dataset of points of your own, that would be easiest to use.  
 
@@ -134,7 +133,7 @@ Open your dataset in Qgis and make sure:
 
 From the dataset about [traffic accidents](http://nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/129f90dd-2812-40d3-a344-bd2839917695?tab=relations) we extracted a small part of Wageningen.
 
-:arrow_forward: Download the traffic accidents [dataset](https://raw.githubusercontent.com/NieneB/webmapping_for_beginners_v2/master/leaflet-part-4/sample_points.geojson) of Wageningen. 
+:arrow_forward: Download the traffic accidents [dataset](https://raw.githubusercontent.com/NieneB/webmapping_for_beginners_v2/master/leaflet-part-4/trafic_accidents_wageningen_2017.geojson) of Wageningen. 
 
 
 :arrow_forward: Have a look at the file in your browser or text editor. Do you see how it is build up? It is a lot of notations! 
@@ -228,12 +227,11 @@ Now it is time to add the real data to our GeoJSON object, because there is noth
 
 ## Get the GeoJSON file with a `Fetch` promise
 
-This kind of functionality was previously achieved using XMLHttpRequest.
+Fetch provides a functionality to `Reqest` and `Response` objects of a network.  (This kind of functionality was previously achieved using XMLHttpRequest.) 
 
-Here we are fetching a JSON file across the network 
+Here we are fetching a JSON file across our local network. But it works the same as if you are fetching a file across the internet. 
 
-he simplest use of fetch() takes one argument — the path to the resource you want to fetch — and returns a promise containing the response (a Response object).
-
+The simplest use of fetch() takes one argument — the path to the resource you want to fetch — and returns a promise containing the response (a Response object).
 
 :arrow_forward: Copy the following code between your `<script>` tags and after your previous code.
 
@@ -244,23 +242,42 @@ fetch("./trafic_accidents_wageningen_2017.geojson")
     .then(data => {
         geojson.addData(data);
     })
-    .catch( error => alert(error))
 ```
-
-> ### Fetch API
-> XMLHttpRequest (XHR) is an API in the form of an object whose methods transfer data between a web browser and a web server. The object is provided by the browser's JavaScript environment. 
-> All modern browsers have a built-in XMLHttpRequest object to request data from a server. The XMLHttpRequest object is a developers dream, because you can:
->
->    Update a web page without reloading the page
->    Request data from a server - after the page has loaded
->    Receive data from a server  - after the page has loaded
->    Send data to a server - in the background
-
 
 So let's have a look if it worked:
 
 :arrow_forward: Refresh your localhost:8000/index.html page. Do you see your data?
 
+### Error handling. 
+A Fetch can also do some error handling in case your request goes wrong. Add a `catch` function to the code to catch the error and alert it. If your code is correct you won't see any change. But if your file is not correctly fetched, the error will be alerted. This makes your code more neat! 
+
+:arrow_forward: Add the catch function. Make your fetch path wrong (just add some spaces to the document title) and see what happens. 
+
+```js
+// Fetch the geojson file
+fetch("./trafic_accidents_wageningen_2017.geojson")
+    .then(response => response.json())
+    .then(data => {
+        geojson.addData(data);
+    })
+    .catch( error => alert("Sorry, the data cannot be found, this is the error: " + error))
+```
+
+### Fetch the data directly
+
+The following is also working without a local server because we directly get the data from a https address. 
+
+``` js
+// Fetch the geojson file
+ fetch("https://raw.githubusercontent.com/NieneB/webmapping_for_beginners_v2/master/leaflet-part-4/trafic_accidents_wageningen_2017.geojson")
+    .then(response => response.json())
+    .then(data => {
+        geojson.addData(data);
+    })
+    .catch( error => alert(error))
+```
+
+:arrow_forward: Do you have any data online? See if you can replace the url with another dataset. Make sure it is a valid geoJSON! 
 
 ## Data driven styling
 
@@ -273,7 +290,7 @@ The function will review all the features and apply a adjusted style per feature
 
 ```js
  // Create a marker function
-function geojsonMarkerOptions(feature) {
+function geojsonMarkerFunction(feature) {
     return {
     radius: feature.properties.aantal_partijen*2,
     fillColor: "#ff7800",
@@ -284,13 +301,13 @@ function geojsonMarkerOptions(feature) {
     }
 };
 ```
-Now in our GeoJSON layer we assign the style function to our circles. We have to call the geojsonMarkerOptions function with the `(feature)` between the brackets. This means a function is executed taking a input of `feature`. So all our features are styled individually!
+Now in our GeoJSON layer we assign the style function to our circles. We have to call the geojsonMarkerFunction function with the `(feature)` between the brackets. This means a function is executed taking a input of `feature`. So all our features are styled individually!
 
 ```js
 //create a empty geojson layer
 const geojson = L.geoJson(null, {
     pointToLayer: function (feature, latlng) {
-        return L.circleMarker(latlng, geojsonMarkerOptions(feature));
+        return L.circleMarker(latlng, geojsonMarkerFunction(feature));
     }
 }).addTo(map);
 ```
