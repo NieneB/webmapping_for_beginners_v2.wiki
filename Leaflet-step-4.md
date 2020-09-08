@@ -97,7 +97,7 @@ Let's add this simple feature to our map. We can just put it in our code.
 :arrow_forward: Copy your GeoJSON object in your code, above the map definition! Make sure to declare it a variable by giving it a name:
 
 ````js
-var myGeojson = {
+const myGeojson = {
  "type": "FeatureCollection",
   "features": [
     // ... 
@@ -162,7 +162,7 @@ This bit of code, defines a circle marker style for our points that we add later
 
 ``` js
 // Create a marker style
-var geojsonMarkerOptions = {
+const geojsonMarkerOptions = {
   radius: 8,
   fillColor: "#ff7800",
   color: "#000",
@@ -183,7 +183,7 @@ L.geoJSON(geojsonFeature, properties).addTo(map);
 Alternatively, we could create an empty GeoJSON layer and assign it to a variable so that we can add more features to it later.
 
 ``` js
-var myLayer = L.geoJSON().addTo(map);
+const myLayer = L.geoJSON().addTo(map);
 myLayer.addData(geojsonFeature);
 ```
 
@@ -193,7 +193,7 @@ In our example we create a empty geoJSON layer but do define some properties for
 
 ``` js
 //create a empty geojson layer
-var geojson = L.geoJson(null,{
+const geojson = L.geoJson(null,{
   pointToLayer: function (feature, latlng) {
     return L.circleMarker(latlng, geojsonMarkerOptions);
   }
@@ -213,35 +213,20 @@ Instead of the default, we spawn a L.circleMarker here with our predefined optio
 
 Now it is time to add the real data to our GeoJSON object, because there is nothing to see yet!
 
+## Get the GeoJSON file with a `Fetch` promise
 
-## Get GeoJSON data with XMLHttpRequest 
+This kind of functionality was previously achieved using XMLHttpRequest.
 
-We need to get our data to our website. 
+Here we are fetching a JSON file across the network 
+
+he simplest use of fetch() takes one argument — the path to the resource you want to fetch — and returns a promise containing the response (a Response object).
+
+
 
 :arrow_forward: Copy the following code between your `<script>` tags and after your previous code.
 
-```js
-// new Http Request
-var xhttp = new XMLHttpRequest();
 
-// set the request method and data file
-xhttp.open('GET', encodeURI("/sample_points.geojson"));
-
-//specify what must be done with the geojson data to the layer when request is successfully
-xhttp.onload = function() {
-  if (xhttp.readyState === 4) {
-      // add the json data to the geojson layer we created before!
-      geojson.addData(JSON.parse(xhttp.responseText));
-    } else {
-      alert('Request failed.  Returned status of ' + xhttp.status);
-    }
-};
-
-// send the request
-xhttp.send();
-```
-
-> ### XMLHttpRequest
+> ### Fetch API
 > XMLHttpRequest (XHR) is an API in the form of an object whose methods transfer data between a web browser and a web server. The object is provided by the browser's JavaScript environment. 
 > All modern browsers have a built-in XMLHttpRequest object to request data from a server. The XMLHttpRequest object is a developers dream, because you can:
 >
@@ -250,43 +235,6 @@ xhttp.send();
 >    Receive data from a server  - after the page has loaded
 >    Send data to a server - in the background
 
-
-The first line in the example above creates an new XMLHttpRequest object:
-
-```js
-var xhttp = new XMLHttpRequest();
-```
-
-The second line sets a open method which uses the `GET` method on the url on our own local server. 
-
-```js
-xhttp.open('GET', encodeURI("/sample_points.geojson"));
-```
-
-The third part sets what will be invoked on the onreadystatechange. readyState 4 means the HTTP response content has finished loading, the readyState property of the XMLHttpRequest object should be assigned a value of 4 (DONE). Now we can do something with the response! the responseText, is our geoJSON data set! So the geoJSON text from our file is parsed to our geojson layer which we created before!
-
-```js
-xhttp.onload = function() {
-  if (xhttp.readyState === 4) { 
-    geojson.addData(JSON.parse(xhttp.responseText));
-  }
-  ...
-}; 
-```
-
-If the readyState is not done, the `else` statement will alert a warning with the xhttp.readyState it is in. 
-
-```js
-else {
-  alert('Request failed.  Returned status of ' + xhttp.readyState);
-}
-```
-
-Eventually we will have to send the request.
-
-```js
-xhttp.send();
-```
 
 So let's have a look if it worked:
 
@@ -297,13 +245,16 @@ So let's have a look if it worked:
 
 In order to make our style dependent on the data we have to create a style `function` instead of an `object`. 
 
-In this code the circle marker radius will depend on the id number! 
+In this code the circle marker radius will depend on a attribute field: `aantal_partijen` (the amount of people involved in the accident). We multiply the value by 2 (or more) because the radius will be very small as the values 1 and 2 do also exist. Play around with the values!  
+
+This will be the function. See that we can just access the `feature.properties.attribute_name` 
+The function will review all the features and apply a adjusted style per feature.
 
 ```js
  // Create a marker function
 function geojsonMarkerOptions(feature) {
     return {
-    radius: feature.properties.id,
+    radius: feature.properties.aantal_partijen*2,
     fillColor: "#ff7800",
     color: "#000",
     weight: 1,
@@ -311,9 +262,12 @@ function geojsonMarkerOptions(feature) {
     fillOpacity: 0.8
     }
 };
+```
+Now in our GeoJSON layer we assign the style function to our circles. We have to call the geojsonMarkerOptions function with the `(feature)` between the brackets. This means a function is executed taking a input of `feature`. So all our features are styled individually!
 
+```js
 //create a empty geojson layer
-var geojson = L.geoJson(null, {
+const geojson = L.geoJson(null, {
     pointToLayer: function (feature, latlng) {
         return L.circleMarker(latlng, geojsonMarkerOptions(feature));
     }
@@ -321,6 +275,4 @@ var geojson = L.geoJson(null, {
 ```
 
 :arrow_right: Put your map online with the [[Hosting on Github]] tutorial!
-
-:arrow_right: Continue to [[Introduction D3]]
 

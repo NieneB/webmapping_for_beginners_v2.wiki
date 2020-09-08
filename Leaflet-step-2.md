@@ -20,21 +20,22 @@ Now we will add custom markers, circles and polygons to your map. (for example y
 :arrow_forward: Add the following to your Javascript:
 
 ``` js
-var marker = L.marker([51.98514, 5.66647]).addTo(map);
+let marker = L.marker([51.98514, 5.66647]).addTo(map);
 ```
-> **JS** *`var` stands for variable. Variables store data so that they can be used later on in the program.
-> Here the keyword `var` creates a new variable named `marker`. The value stored is a Leaflet marker which is immediately added to our map.*
+> **JS** *`let` stands for variable. Variables store data so that they can be used later on in the program. 
+> We also saw a `const` variable. A `let` variable can be reassigned and a `const` cannot be reassigned.
+> Here the keyword `let` creates a new variable named `marker`. The value stored is a Leaflet marker which is immediately added to our map.*
 
-:arrow_forward: Add another 4 markers. (friends, places you lived or visited?). **Note: give the `var` another name every time.** Example:
+:arrow_forward: Add another 4 markers. (friends, places you lived or visited?). **Note: give the `let` another name every time.** Example:
 
 ``` js
-var forum = L.marker([ 51.98531, 5.66361]).addTo(map);
+let forum = L.marker([ 51.98531, 5.66361]).addTo(map);
 ```
 
 :arrow_forward: Provide the markers with a pop-up. For the Forum we add the following pop-up:
 
 ``` js
-var popup = "Write your pop up text here";
+let popup = "Write your pop up text here";
 forum.bindPopup(popup); 
 ``` 
 
@@ -43,7 +44,7 @@ forum.bindPopup(popup);
 :arrow_forward: Now place a circle on the map, use your own coordinates:
 
 ``` js
-var circle =  L.circle([51.98531, 5.66361], 500, {
+let circle =  L.circle([51.98531, 5.66361], 500, {
   color: 'red',
   fillColor: '#f03',
   fillOpacity: 0.5
@@ -54,7 +55,7 @@ var circle =  L.circle([51.98531, 5.66361], 500, {
 :arrow_forward: Connect all previous markers with a polygon. Use all previous coordinates and combine them in the right order.
 
 ``` js 
-var polygon = L.polygon(
+let polygon = L.polygon(
   [[
     [51.98675, 5.66554], 
     [51.9875, 5.66832], 
@@ -71,10 +72,10 @@ Your script should look like the following:
 ``` js
 <script>
    //initialize the map
-        var map = L.map('map').setView([51.9741, 5.6688], 15);
+        const map = L.map('map').setView([51.9741, 5.6688], 15);
 
         //Create baselayer - tegels 
-        var backgroundMap = L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+        const backgroundMap = L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
             attribution: '<a href="http://openstreetmap.org">OpenStreetMap</a>contributors, <a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>',
             maxZoom: 19
         }
@@ -83,37 +84,37 @@ Your script should look like the following:
         backgroundMap.addTo(map);
 
         // Hash in URL
-        var hash = new L.Hash(map);
+        const hash = new L.Hash(map);
 
         //Add markers
-        var forum = L.marker([ 51.98531, 5.66361]);
+        let forum = L.marker([ 51.98531, 5.66361]);
         forum.addTo(map);
 
-        var atlas = L.marker([ 51.9864, 5.66801]);
+        let atlas = L.marker([ 51.9864, 5.66801]);
         atlas.addTo(map);
 
-        var uni = L.marker([ 51.98514, 5.66647]);
+        let uni = L.marker([ 51.98514, 5.66647]);
         uni.addTo(map);
 
         //Add pop-ups
-        var popup = "The Forum Building.";
+        let popup = "The Forum Building.";
         forum.bindPopup(popup);
 
-        var popup1 = "The atlas building";
+        let popup1 = "The atlas building";
         atlas.bindPopup(popup1)
 
-        var popup2 = "What building is this? ";
+        let popup2 = "What building is this? ";
         uni.bindPopup(popup2);
 
         //add a circle
-        var circle = L.circle([51.98531, 5.66361], 500, {
+        let circle = L.circle([51.98531, 5.66361], 500, {
             color: 'red',
             fillColor: '#f03',
             fillOpacity: 0.5
         }).addTo(map);
 
         //add a polygon   
-        var polygon = L.polygon(
+        let polygon = L.polygon(
             [[
             [51.98675, 5.66554], 
             [51.9875, 5.66832], 

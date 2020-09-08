@@ -22,7 +22,7 @@ We need some extra plugins to do the heavy lifting for us, Proj4js and Proj4Leaf
 <body>
     <h1>Example</h1>
     <div id="map"></div>
-    <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-hash/0.2.1/leaflet-hash.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.5.0/proj4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.js"></script>
@@ -37,7 +37,7 @@ Now, we can define the projection and the Dutch tiling scheme in our own code.
 :arrow_forward: Add the following code to your script:
 
 ````js
-var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +towgs84=565.2369,50.0087,465.658,-0.406857330322398,0.350732676542563,-1.8703473836068,4.0812 +no_defs',
+const RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +units=m +towgs84=565.2369,50.0087,465.658,-0.406857330322398,0.350732676542563,-1.8703473836068,4.0812 +no_defs',
     {
         resolutions: [3440.640, 1720.320, 860.160, 430.080, 215.040, 107.520, 53.760, 26.880, 13.440, 6.720, 3.360, 1.680, 0.840, 0.420, 0.210],
         bounds: L.bounds([-285401.92, 22598.08], [595401.9199999999, 903401.9199999999]),
@@ -46,7 +46,7 @@ var RDnew = new L.Proj.CRS( 'EPSG:28992','+proj=sterea +lat_0=52.15616055555555 
 );
 ````
 
-:information_source: With `var RDnew = L.Proj.CRS` we make a variable with a new Coordinate Reference System. 
+:information_source: With `const RDnew = L.Proj.CRS` we make a variable with a new Coordinate Reference System. 
 
 :information_source: The string we give is the official definition of the Rijksdriehoekstelsel.  See also the official documentation on [EPSG](https://epsg.io/28992)
 
@@ -58,7 +58,7 @@ Now we only have to tell our `map` to use the custom defined Coordinate referenc
 :arrow_forward: Add the option of the CRS to your map object and point it to the RDnew variable. 
 
 ```js
-var map = L.map('map', {
+const map = L.map('map', {
     crs: RDnew,
     zoom: 12, //Zoom scale RD new
     center: [51.9741, 5.6688] //webmercator coördinaten
@@ -74,7 +74,7 @@ Now we are ready to use a background map of PDOK, instead of the Open Street Map
 :arrow_forward: Add the BRT backgroundmap to your map. 
 
 ```js
-var pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.nl/tms/1.0.0/brtachtergrondkaart/{z}/{x}/{y}.png', {
+const pdokachtergrondkaart = new L.TileLayer('http://geodata.nationaalgeoregister.nl/tms/1.0.0/brtachtergrondkaart/{z}/{x}/{y}.png', {
     minZoom: 0,
     maxZoom: 13,
     tms: true,
@@ -129,7 +129,7 @@ Per `LAYER` there are multiple styles available giving you the CBS statistical d
 
 ````javascript
 // ADD a WMS layer
-var cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms', {
+const cbs = L.tileLayer.wms('https://geodata.nationaalgeoregister.nl/wijkenbuurten2018/wms', {
         'layers': 'cbs_buurten_2018',
         'styles': 'wijkenbuurten2018:wijkenbuurten_thema_buurten_default',
         'srs': 'EPSG:28992',

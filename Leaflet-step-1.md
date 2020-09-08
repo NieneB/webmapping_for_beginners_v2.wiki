@@ -100,10 +100,10 @@ For a real map you need a base layer. This is the reference of your map applicat
 ``` js
 <script>
   //initialize the map         
-  var map = L.map('map').setView([51.9741, 5.6688], 15);
+  const map = L.map('map').setView([51.9741, 5.6688], 15);
 
   //Create baselayer - tiles         
-  var backgroundMap = L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{
+  const backgroundMap = L.tileLayer('http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{
     attribution: '<a href="http://openstreetmap.org">OpenStreetMap</a>contributors, <a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>',
     maxZoom: 19
     }
@@ -113,7 +113,7 @@ For a real map you need a base layer. This is the reference of your map applicat
 </script>
 ```
 
-:information_source: `var map =  L.map("map")` initializes the `map` variable and links it to our `<div id="map"></div>`. This will link the map content to the `<div>` content.
+:information_source: `const map =  L.map("map")` initializes the `map` variable and links it to our `<div id="map"></div>`. This will link the map content to the `<div>` content.
 
 :information_source: `setView()` centres the map `([latitude, longitude], zoom level)`. The projection is Google Mercator. 
 
@@ -180,7 +180,7 @@ Let's add this plug-in to your map!
 
 ```js
 // Hash in URL
-var hash = new L.Hash(map);
+const hash = new L.Hash(map);
 ```
 
 :arrow_forward: Refresh your browser!  Do you see the `z/x/y` position of the map at the end of the url? 
