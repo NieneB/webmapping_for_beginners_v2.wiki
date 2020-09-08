@@ -22,7 +22,7 @@ This is what  a point feature looks like:
 
 [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) is a nice website where you can draw and validate a GeoJSON object. 
 
-:arrow_forward: Go to [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) and draw a simple(!) polygon in Wageningen. Make it simple because every click is a set of extra coorinates and we don't want our data to become too big! 
+:arrow_forward: Go to [geojson.io](http://geojson.io/#map=9/51.9036/4.9988) and draw a simple(!) polygon in Wageningen. Make it simple because every click is a set of extra coordinates and we don't want our data to become too big! 
 
 This is my GeoJSON polygon:
 
@@ -116,38 +116,51 @@ So what if you have your own dataset, containing many features? It is going to l
 
 ### Adding a separate GeoJSON file to the map. 
 
-We prepared a dataset for you that contains some sample points around Wageningen. But feel free to use any of your own data of your project.
 
-:bangbang: If you use your own data:
+#### Using your own data
+Feel free to use any of your own data of your project. In this workshop we will add some points to the map. So if you have a small dataset of points of your own, that would be easiest to use.  
 
-* Make sure the data is saved as a geojson file
-* in wgs84 coordinates
+Open your dataset in Qgis and make sure:
+
+* Save your data  as a .geojson file
+* Geometries stored in WGS84 coordinate system.
 * Put the coordinate precision to 5, to keep your file to a reasonable size!
 
 :arrow_forward: Test your geojson on [geojson.io](www.geojson.io) to see if you have a valid geojson file! 
 
-:arrow_forward: Download the sample [dataset](https://raw.githubusercontent.com/NieneB/Webmapping_for_beginners/gh-pages/workshop/data/All_BFRO_Reports_points.geojson) or use your own file. 
+:arrow_forward: Place the file in `yourDirectory` next to your html file! 
+
+#### Using our sample dataset
+
+From the dataset about [traffic accidents](http://nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/129f90dd-2812-40d3-a344-bd2839917695?tab=relations) we extracted a small part of Wageningen.
+
+:arrow_forward: Download the traffic accidents [dataset](https://raw.githubusercontent.com/NieneB/webmapping_for_beginners_v2/master/leaflet-part-4/sample_points.geojson) of Wageningen. 
+
 
 :arrow_forward: Have a look at the file in your browser or text editor. Do you see how it is build up? It is a lot of notations! 
 
 :arrow_forward: Right click: `Save Page As...`
 
-:arrow_forward: Place the sample_points.geojson file ( or your own file ) in `yourDirectory` next to your html file! 
+:arrow_forward: Place the sample_points.geojson file  in `yourDirectory` next to your html file! 
+
 
 ## Running a local server
 
 When developing a website, a web designer needs to be able to see his webpages the same way the end user would. Sometimes simply clicking on and viewing your HTML files in the web browser is enough, but if you want to test dynamic content, you will need to set up a local web server. Doing this is quite simple and can easily be accomplished on Windows, Mac, and Linux. There are many types of web servers available, but we will be using the Python's SimpleHTTPServer as it is very easy to set up.
 
-If we want to add a separate data file to our own map, we need to run a local server.
+If we want to add a separate data file to our own map, we need to run a local server in your working directory.
+
+1. Open a command prompt/ terminal. 
+2. Navigate to your working directory
+3. Run a local server
 
 ```
 python -m SimpleHTTPServer [port]
 ```
 
+4. Go to localhost:8000/index.html in your browser. 
+
 If you do not know how to do this then follow the [[Running a local server]] first!
-
-
-:bangbang: Make sure your server is running in `your working directory` ! Otherwise the code will not work. 
 
 Is the server running? In the right place? Then we can add the code.
 
@@ -222,9 +235,17 @@ Here we are fetching a JSON file across the network
 he simplest use of fetch() takes one argument — the path to the resource you want to fetch — and returns a promise containing the response (a Response object).
 
 
-
 :arrow_forward: Copy the following code between your `<script>` tags and after your previous code.
 
+``` js
+// Fetch the geojson file
+fetch("./trafic_accidents_wageningen_2017.geojson")
+    .then(response => response.json())
+    .then(data => {
+        geojson.addData(data);
+    })
+    .catch( error => alert(error))
+```
 
 > ### Fetch API
 > XMLHttpRequest (XHR) is an API in the form of an object whose methods transfer data between a web browser and a web server. The object is provided by the browser's JavaScript environment. 
